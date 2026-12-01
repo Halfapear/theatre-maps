@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>城市看戏地图</title>
+<meta name="description" content="慕尼黑、米兰、伦敦三座城市的看戏地图：离线单文件，按步行时间排，点圆点看详情。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  background:#eef1ee;color:#1b1f1d;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column}
+#bar{flex:none;display:flex;align-items:center;gap:10px;padding:9px 14px;
+  background:#fff;box-shadow:0 1px 6px rgba(20,40,30,.10);z-index:5}
+#bar .ttl{font-size:14px;font-weight:800;letter-spacing:.2px;margin-right:6px;
+  white-space:nowrap;cursor:pointer}
+#bar .ttl small{font-size:10.5px;font-weight:600;color:#93a09a;margin-left:6px}
+.tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:#f2f5f3;color:#4a5852;font-size:12.5px;font-weight:700;cursor:pointer;
+  border:1.5px solid transparent;transition:all .15s;white-space:nowrap}
+.tab:hover{background:#e6ece8}
+.tab .d{width:8px;height:8px;border-radius:50%;flex:none}
+.tab.on{background:#fff;border-color:currentColor}
+.tab.on .nm{font-weight:800}
+#stage{flex:1;position:relative;min-height:0;background:#e9edea}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#overview{position:absolute;inset:0;overflow:auto;padding:28px 20px 34px;background:#eef1ee}
+#overview h1{font-size:20px;font-weight:800;margin-bottom:6px;letter-spacing:.3px}
+#overview p.lead{font-size:12.5px;color:#7c8a83;line-height:1.7;margin-bottom:22px;max-width:660px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;
+  max-width:880px}
+.city{background:#fff;border-radius:14px;padding:16px 17px;cursor:pointer;
+  box-shadow:0 2px 12px rgba(20,40,30,.09);border:1.5px solid transparent;
+  transition:transform .16s,box-shadow .16s}
+.city:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,40,30,.14)}
+.city .hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.city .dot{width:11px;height:11px;border-radius:50%;flex:none}
+.city .nm{font-size:16px;font-weight:800}
+.city .sb{font-size:11px;color:#8b9891;font-weight:600;margin-left:auto}
+.city .big{font-size:25px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.city .big small{font-size:11px;font-weight:600;color:#93a09a;margin-left:4px;letter-spacing:0}
+.city .note{font-size:11.5px;color:#6d7b74;line-height:1.6;margin-top:10px}
+#overview .tip{margin-top:26px;font-size:11.5px;color:#8b9891;line-height:1.8;max-width:660px}
+#loading{position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;background:#eef1ee;z-index:3;
+  font-size:12.5px;color:#5d6b64}
+#loading.on{display:flex}
+#loading .sp{width:26px;height:26px;border:3px solid #cfdad4;border-top-color:#2e7d4f;
+  border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#hint{position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;text-align:center;
+  font-size:12.5px;color:#8b9891;line-height:1.8;background:#eef1ee;z-index:2}
+#hint b{font-size:14px;color:#4a5852}
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="ttl">城市看戏地图<small>三座城</small></div>
+  <div class="tabs" id="tabs"></div>
+</div>
+<div id="stage">
+  <div id="overview">
+    <h1>城市看戏地图</h1>
+    <p class="lead">三张完全离线的地图，每张都是一个单文件：不联网也能看，双击就能开。
+      每张都以一个「落脚点」为圆心——慕尼黑和米兰是校区，伦敦是莱斯特广场——
+      其余点位按走过去要多久排列，越靠前越近。</p>
+    <div class="grid" id="grid"></div>
+    <div class="tip">
+      图上每个圆点都能点开看详情：地址、座位数、步行时间怎么算的。右上角有图例，
+      右下角三个按钮分别是回到起点、看全部、全屏。键盘也能用：加减号缩放，
+      方向键平移，H 回起点，Esc 关弹窗。
+    </div>
+  </div>
+  <div id="loading"><div class="sp"></div><div>正在加载地图…</div>
+    <div style="color:#9aa8a1">几 MB 的瓦片要解码，请稍等</div></div>
+  <div id="hint"><b>这一份没加载出来</b>
+    多半是文件被改名或移走了。<br>直接双击同目录下对应的 HTML 文件也能打开。</div>
+</div>
+<script>
+var CITIES = [{"key": "munich", "name": "慕尼黑", "sub": "工大周边剧场", "color": "#d68910", "file": "munich.html", "src": "慕尼黑工大_周边剧场.html", "n": 19, "unit": "家剧场", "note": "以 TUM 主校区为中心，最近的一家步行 11 分钟。"}, {"key": "milan", "name": "米兰", "sub": "理工周边剧场", "color": "#2e7d4f", "file": "milan.html", "src": "米兰理工_周边剧场.html", "n": 18, "unit": "家剧场", "note": "以 Città Studi 校区为中心，隔壁 176 米就有一家。"}, {"key": "london", "name": "伦敦", "sub": "西区看戏", "color": "#2c3e50", "file": "london.html", "src": "伦敦看戏地图_离线版.html", "n": 43, "unit": "家剧院", "note": "以莱斯特广场为锚点，覆盖西区核心与周边，含在售剧目。"}];
+var tabs = document.getElementById('tabs');
+var grid = document.getElementById('grid');
+var stage = document.getElementById('stage');
+var overview = document.getElementById('overview');
+var loading = document.getElementById('loading');
+var hint = document.getElementById('hint');
+var frame = null;
+
+CITIES.forEach(function(c){
+  var t = document.createElement('div');
+  t.className = 'tab';
+  t.dataset.k = c.key;
+  t.style.color = c.color;
+  t.innerHTML = '<span class="d" style="background:' + c.color + '"></span>' +
+                '<span class="nm">' + c.name + '</span>';
+  t.onclick = function(){ show(c.key); };
+  tabs.appendChild(t);
+
+  var el = document.createElement('div');
+  el.className = 'city';
+  el.onclick = function(){ show(c.key); };
+  el.innerHTML =
+    '<div class="hd"><span class="dot" style="background:' + c.color + '"></span>' +
+    '<span class="nm">' + c.name + '</span><span class="sb">' + c.sub + '</span></div>' +
+    '<div class="big">' + c.n + '<small>' + c.unit + '</small></div>' +
+    '<div class="note">' + c.note + '</div>';
+  grid.appendChild(el);
+});
+
+function byKey(k){
+  for (var i = 0; i < CITIES.length; i++) if (CITIES[i].key === k) return CITIES[i];
+  return null;
+}
+
+function show(key){
+  var c = byKey(key);
+  if (!c) return;
+  Array.prototype.forEach.call(tabs.children, function(t){
+    t.classList.toggle('on', t.dataset.k === c.key);
+  });
+  overview.style.display = 'none';
+  hint.style.display = 'none';
+  loading.classList.add('on');
+
+  if (!frame) {
+    frame = document.createElement('iframe');
+    frame.setAttribute('allow', 'fullscreen');
+    stage.appendChild(frame);
+  }
+  frame.onload = function(){
+    loading.classList.remove('on');
+    try {
+      var d = frame.contentDocument;
+      if (d && d.body && d.body.innerHTML.length < 500) hint.style.display = 'flex';
+    } catch (e) { /* 跨源读不到 DOM 属正常 */ }
+  };
+  frame.src = c.file;
+  try { history.replaceState(null, '', '#' + c.key); } catch (e) {}
+}
+
+document.querySelector('#bar .ttl').onclick = function(){
+  overview.style.display = 'block';
+  loading.classList.remove('on');
+  hint.style.display = 'none';
+  if (frame) frame.src = 'about:blank';
+  Array.prototype.forEach.call(tabs.children, function(t){ t.classList.remove('on'); });
+  try { history.replaceState(null, '', '#'); } catch (e) {}
+};
+
+var start = (location.hash || '').replace('#', '');
+if (start && document.querySelector('.tab[data-k="' + start + '"]')) show(start);
+</script>
+</body>
+</html>

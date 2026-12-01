@@ -1,0 +1,9 @@
+﻿# 备份目录不进仓库
+backup_*/
+*.zip
+*.bak
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

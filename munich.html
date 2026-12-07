@@ -681,6 +681,9 @@ html,body{height:100%;overflow:hidden;
 #hdr .t{font-size:16px;font-weight:800;letter-spacing:.3px}
 #hdr .s{font-size:11.5px;color:#66756e;margin-top:4px;line-height:1.45}
 #hdr .n{font-size:11px;color:#93a09a;margin-top:7px}
+#hdr .back{display:inline-block;margin-top:9px;font-size:11.5px;color:#c0392b;
+  text-decoration:none;font-weight:700;pointer-events:auto}
+#hdr .back:hover{text-decoration:underline}
 #lg{position:absolute;top:14px;right:14px;z-index:900;background:rgba(255,255,255,.95);
   border-radius:12px;padding:10px 13px;box-shadow:0 4px 18px rgba(20,40,30,.14);font-size:11.5px}
 #lg .r{display:flex;align-items:center;gap:7px;margin:4px 0;color:#3c4a43}
@@ -746,6 +749,38 @@ html,body{height:100%;overflow:hidden;
   stroke-linecap:round;stroke-linejoin:round}
 /* 底部一行数据说明 */
 #foot{font-size:10px;color:#8d9a94;padding:6px 14px 2px;line-height:1.5}
+.pp .more{display:inline-block;margin-top:8px;font-size:11.5px;color:#2e7d4f;
+  font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(46,125,79,.45)}
+/* 第五级：剧场详情面板 */
+#detail{position:absolute;inset:0;z-index:2000;display:none;align-items:center;
+  justify-content:center;background:rgba(18,28,23,.42);padding:20px}
+#detail.on{display:flex}
+.dt{background:#fff;border-radius:16px;max-width:520px;width:100%;
+  max-height:calc(100% - 20px);overflow:auto;
+  box-shadow:0 18px 50px rgba(10,24,18,.32)}
+.dt .dh{display:flex;align-items:center;gap:11px;padding:16px 18px 13px;
+  border-bottom:1px solid #eef1ee;position:sticky;top:0;background:#fff;z-index:1}
+.dt .di{width:44px;height:44px;border-radius:12px;color:#fff;font-weight:800;
+  font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.dt .dn{font-size:17px;font-weight:800;letter-spacing:.2px}
+.dt .de{font-size:11.5px;color:#8d9a94;margin-top:2px}
+.dt .dx{margin-left:auto;border:0;background:#f2f5f3;color:#5d6b64;font-size:12px;
+  font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer;flex:none}
+.dt .dx:hover{background:#e6ece8}
+.dt .db{padding:6px 18px 4px}
+.dt .dr{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #f4f6f4}
+.dt .dr:last-child{border-bottom:0}
+.dt .dk{flex:none;width:96px;font-size:11.5px;color:#93a09a;font-weight:700}
+.dt .dv{font-size:12.5px;color:#28332d;line-height:1.55;word-break:break-word}
+.dt .df{padding:12px 18px 16px;font-size:10.5px;color:#a3aea8;line-height:1.55;
+  border-top:1px solid #eef1ee}
+@media (max-width:560px){
+  #detail{padding:8px}
+  .dt .dh{padding:13px 14px 11px}
+  .dt .db{padding:4px 14px 2px}
+  .dt .dk{width:82px;font-size:11px}
+}
+
 /* 首屏遮罩：内联瓦片要解码几 MB，前一秒多是白的，容易被误判成打不开 */
 #boot{position:fixed;inset:0;z-index:99999;background:#eef1ee;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -777,11 +812,13 @@ html,body{height:100%;overflow:hidden;
 <div id="boot"><div class="sp"></div><div class="bt">正在加载地图…</div>
   <div>内联瓦片要解码，请稍等一两秒</div></div>
 <div id="map"></div>
+<div id="detail"></div>
 <div id="hdr">
   <div class="t">慕尼黑工大 · 周边剧场</div>
   <div class="s">慕尼黑工业大学 TUM<br>主校区 Arcisstraße 21 · 80333 München</div>
   <div class="n sort">19 家剧场，按步行距离排序。点圆点看详情，点卡片飞过去。</div>
   <div class="n">最近的车站：Pinakotheken 站，步行约 4 分钟</div>
+  <a class="back" href="germany.html">← 回到德国</a>
 </div>
 <div id="lg">
   <div class="r"><span class="d" style="background:#c0392b"></span>大：2000 座以上</div>
@@ -879,7 +916,9 @@ function ppHtml(v){
     '<span style="color:#8a968f;font-size:11px">直线 ' + v.dist_m + ' m，估计走 ' +
     v.walk_m + ' m。</span>' +
     (v.note ? '<br><span style="color:#8a968f;font-size:11px">' + v.note + '</span>' : '') +
-    '<br><span style="color:#a8b3ad;font-size:10px">' + srcNote + '</span></div></div>';
+    '<br><span style="color:#a8b3ad;font-size:10px">' + srcNote + '</span>' +
+    '<a class="more" href="javascript:void(0)" onclick="openDetail(' +
+      VENUES.indexOf(v) + ')">看详细 ↗</a></div></div>';
 }
 
 function drawRoute(v){
@@ -887,6 +926,43 @@ function drawRoute(v){
   routeLine = L.polyline([[CAMPUS.lat, CAMPUS.lon], [v.lat, v.lon]], {
     color:'#2e7d4f', weight:2.5, opacity:.8, dashArray:'7,7'
   }).addTo(map);
+}
+
+// 第五级：把这家剧场的已知信息摊开成一页（纯前端，不跳窗口）
+function openDetail(idx){
+  var v = VENUES[idx];
+  if (!v) return;
+  var addr = (v.street && v.plz) ? (v.street + ', ' + v.plz) : '门牌地址待核';
+  var rows = [
+    ['地址', addr],
+    ['英文名', v.en],
+    ['容量', v.capText + (v.cap ? '' : '（未查到）')],
+    ['类型', v.kind || '—'],
+    ['步行', '约 ' + v.walk_min + ' 分钟 · 直线 ' + v.dist_m + ' m（估计走 ' + v.walk_m + ' m）'],
+    ['坐标', v.lat.toFixed(5) + ', ' + v.lon.toFixed(5)]
+  ];
+  if (v.note) rows.push(['备注', v.note]);
+  rows.push(['座位数来源', v.cap
+    ? (v.src === 'off' ? '剧院官网原文' : '公开资料整理，未逐一核对官网')
+    : '未查到，标注为待核']);
+
+  var html = '<div class="dt"><div class="dh">' +
+    '<span class="di" style="background:' + v.color + '">' + v.zh.slice(0, 2) + '</span>' +
+    '<div><div class="dn">' + v.zh + '</div><div class="de">' + v.en + '</div></div>' +
+    '<button class="dx" onclick="closeDetail()">关闭</button></div><div class="db">';
+  for (var i = 0; i < rows.length; i++) {
+    html += '<div class="dr"><div class="dk">' + rows[i][0] + '</div>' +
+            '<div class="dv">' + rows[i][1] + '</div></div>';
+  }
+  html += '</div><div class="df">坐标取自 OpenStreetMap；步行时间按直线距离乘 1.25 ' +
+          '绕行系数、每分钟 80 米估算，仅供参考。</div></div>';
+  var d = document.getElementById('detail');
+  d.innerHTML = html;
+  d.classList.add('on');
+}
+
+function closeDetail(){
+  document.getElementById('detail').classList.remove('on');
 }
 
 function select(v, fly){

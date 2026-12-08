@@ -13,7 +13,7 @@ body {
   color: #333;
   line-height: 1.5;
 }
-.container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; display: flex; gap: 20px; }
 
 header {
   background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
@@ -32,6 +32,8 @@ h1 { margin: 0; font-size: 22px; }
   font-weight: 500;
 }
 
+.main-content { flex: 1; min-width: 0; }
+
 .legend {
   background: white;
   padding: 12px 16px;
@@ -41,8 +43,6 @@ h1 { margin: 0; font-size: 22px; }
   font-size: 13px;
 }
 .legend span { margin-right: 16px; }
-.legend .musical { color: #2c5282; }
-.legend .play { color: #c53030; }
 
 .day-card {
   background: white;
@@ -68,9 +68,7 @@ h1 { margin: 0; font-size: 22px; }
 .day-header .badge.excursion { background: #c53030; }
 .day-header .badge.lastday { background: #d69e2e; }
 
-.section {
-  border-bottom: 1px solid #edf2f7;
-}
+.section { border-bottom: 1px solid #edf2f7; }
 .section:last-child { border-bottom: none; }
 .section-title {
   background: #edf2f7;
@@ -88,12 +86,12 @@ h1 { margin: 0; font-size: 22px; }
   display: flex;
   align-items: center;
   gap: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
-.event-row:last-child { border-bottom: none; }
 .event-row:hover { background: #f7fafc; }
-
 .event-time {
-  flex: 0 0 60px;
+  flex: 0 0 55px;
   font-weight: 600;
   color: #2d3748;
   font-size: 14px;
@@ -102,20 +100,21 @@ h1 { margin: 0; font-size: 22px; }
   flex: 1;
   font-size: 15px;
 }
+.event-name .zh { color: #666; font-size: 13px; margin-left: 4px; }
 .event-venue {
-  flex: 0 0 200px;
-  font-size: 13px;
+  flex: 0 0 160px;
+  font-size: 12px;
   color: #718096;
 }
 .event-price {
-  flex: 0 0 80px;
+  flex: 0 0 60px;
   font-weight: 600;
   color: #38a169;
   font-size: 14px;
   text-align: right;
 }
 .event-type {
-  flex: 0 0 50px;
+  flex: 0 0 45px;
   font-size: 11px;
   text-align: center;
   padding: 2px 6px;
@@ -128,33 +127,86 @@ h1 { margin: 0; font-size: 22px; }
   background: #fff5f5;
   padding: 12px 20px;
   border-bottom: 1px solid #fed7d7;
+  cursor: pointer;
 }
-.course-row .course-title {
-  font-weight: 600;
-  color: #742a2a;
-}
-.course-row .course-detail {
-  font-size: 13px;
-  color: #9b2c2c;
-  margin-top: 2px;
-}
+.course-row:hover { background: #ffe0e0; }
+.course-row .course-title { font-weight: 600; color: #742a2a; font-size: 14px; }
+.course-row .course-detail { font-size: 12px; color: #9b2c2c; margin-top: 2px; }
 
 .empty-msg {
   padding: 20px;
   text-align: center;
   color: #a0aec0;
-  font-style: italic;
 }
 
-.cambridge-note {
-  background: #fff5f5;
-  padding: 16px 20px;
-  border-left: 4px solid #c53030;
+/* 右侧详情栏 */
+.sidebar {
+  width: 380px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 20px;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
 }
-.cambridge-note .title {
+.sidebar-placeholder {
+  color: #a0aec0;
+  text-align: center;
+  padding: 40px 20px;
+}
+.sidebar-title {
+  font-size: 18px;
   font-weight: 700;
-  color: #c53030;
-  margin-bottom: 4px;
+  color: #1a365d;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+.sidebar-type {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+.sidebar-section {
+  margin-bottom: 16px;
+}
+.sidebar-section h4 {
+  font-size: 13px;
+  color: #4a5568;
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.sidebar-section p {
+  font-size: 14px;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.6;
+}
+.sidebar-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: #38a169;
+  margin: 8px 0 16px;
+}
+.sidebar-note {
+  background: #fffaf0;
+  border-left: 3px solid #ed8936;
+  padding: 12px;
+  font-size: 13px;
+  color: #744210;
+  margin-top: 16px;
+  border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 900px) {
+  .container { flex-direction: column; }
+  .sidebar { width: 100%; position: static; max-height: none; }
 }
 
 .summary-table {
@@ -164,546 +216,1694 @@ h1 { margin: 0; font-size: 22px; }
   overflow: hidden;
   margin: 20px 0;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  font-size: 13px;
 }
 .summary-table th {
   background: #2c5282;
   color: white;
-  padding: 12px 16px;
+  padding: 10px 12px;
   text-align: left;
   font-weight: 600;
 }
 .summary-table td {
-  padding: 10px 16px;
+  padding: 8px 12px;
   border-bottom: 1px solid #e2e8f0;
 }
-.summary-table tr:last-child td { border-bottom: none; }
-.summary-table tr:hover { background: #f7fafc; }
-
-@media (max-width: 768px) {
-  .event-venue { display: none; }
-  .event-row { flex-wrap: wrap; }
-}
+.summary-table tr:hover { background: #f7fafc; cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="container">
 
 <header>
   <h1>📚 牛津伍斯特学院 · 完整排期</h1>
-  <div class="subtitle">2027年1月22日 – 2月3日 · 课程 + 伦敦看戏 + 牛津活动</div>
+  <div class="subtitle">2027年1月22日 – 2月3日 · 点击任意项目查看详情</div>
 </header>
+
+<div class="container">
+<div class="main-content">
 
 <a href="index.html" class="back-link">← 回到世界地图</a>
 
 <div class="legend">
   <span><strong>图例：</strong></span>
-  <span class="musical">■ 音乐剧</span>
-  <span class="play">■ 话剧</span>
-  <span style="margin-left:20px">数据：officiallondontheatre.com (2026年12月)</span>
+  <span style="color:#2c5282">■ 音乐剧</span>
+  <span style="color:#c53030">■ 话剧</span>
+  <span style="margin-left:20px">👆 点击条目查看详情</span>
 </div>
-
-<!-- 总览表 -->
-<table class="summary-table">
-  <tr>
-    <th>日期</th>
-    <th>星期</th>
-    <th>下午场</th>
-    <th>晚场</th>
-    <th>最低票价</th>
-    <th>备注</th>
-  </tr>
-  <tr><td>1/22</td><td>周五</td><td>1场</td><td>15场</td><td>£23</td><td>Arrival Day</td></tr>
-  <tr><td>1/23</td><td>周六</td><td>15场</td><td>15场</td><td>£23</td><td>全天课程</td></tr>
-  <tr><td>1/24</td><td>周日</td><td>6场</td><td>2场</td><td>£28</td><td>周日休息</td></tr>
-  <tr><td>1/25</td><td>周一</td><td>0场</td><td>8场</td><td>£20.5</td><td>全天课程</td></tr>
-  <tr><td>1/26</td><td>周二</td><td>1场</td><td>15场</td><td>£20.5</td><td>Course I 考核</td></tr>
-  <tr style="background:#fff5f5;"><td>1/27</td><td>周三</td><td colspan="4"><strong>⚠️ 全天剑桥 Excursion</strong> (8:15发车)</td></tr>
-  <tr><td>1/28</td><td>周四</td><td>7场</td><td>16场</td><td>£20.5</td><td>Course II 开始</td></tr>
-  <tr><td>1/29</td><td>周五</td><td>1场</td><td>16场</td><td>£23</td><td>全天课程</td></tr>
-  <tr><td>1/30</td><td>周六</td><td>16场</td><td>16场</td><td>£23</td><td>全天课程</td></tr>
-  <tr><td>1/31</td><td>周日</td><td>7场</td><td>2场</td><td>£23</td><td>周日休息</td></tr>
-  <tr><td>2/1</td><td>周一</td><td>0场</td><td>8场</td><td>£23</td><td>全天课程</td></tr>
-  <tr><td>2/2</td><td>周二</td><td>1场</td><td>15场</td><td>£20.5</td><td>Course II 考核</td></tr>
-  <tr style="background:#fffaf0;"><td>2/3</td><td>周三</td><td>7场</td><td>16场</td><td>£20.5</td><td><strong>结课日</strong> (10:00退房)</td></tr>
-</table>
-
-<!-- 1月22日 周五 -->
-<div class="day-card">
+<div class="day-card" id="day-01-22">
   <div class="day-header">
-    <div><span class="date">1月22日</span><span class="weekday">周五 · Arrival Day</span></div>
-    <span class="badge">到达日</span>
-  </div>
-  <div class="course-row">
-    <div class="course-title">📍 15:00–19:00 College Tour & City Tour</div>
-    <div class="course-detail">Worcester College & 牛津市区 · 课程安排</div>
-  </div>
-  <div class="course-row">
-    <div class="course-title">🍽️ 19:00–20:00 Dinner · Worcester Dining Hall</div>
-  </div>
-  <div class="course-row">
-    <div class="course-title">🍷 20:00– Drinks Reception · Worcester College</div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">1场</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">15场 (19:00–20:30)</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£25.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£46.9</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-  </div>
-</div>
-
-<!-- 1月23日 周六 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">1月23日</span><span class="weekday">周六</span></div>
+    <div><span class="date">01月22日</span><span class="weekday">五</span></div>
     <span class="badge">全天课程</span>
   </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course I Lecture I</div></div>
-  <div class="course-row"><div class="course-title">🌿 14:00–17:15 Oxford Botanic Garden & Magdalen College</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Evening Talk</div></div>
-  
   <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">15场 (14:00–16:00)</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£25.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">16:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£38</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£43</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:00</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£46.9</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">13:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">15场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£25.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£38</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£43</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£46.9</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-  </div>
-</div>
-
-<!-- 1月24日 周日 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">1月24日</span><span class="weekday">周日 · 休息日</span></div>
-    <span class="badge">周日休息</span>
-  </div>
-  <div class="course-row"><div class="course-title">🍽️ 07:30–10:30 Breakfast (延至10:30)</div></div>
-  <div class="course-row">
-    <div class="course-title">🎨 牛津自由活动</div>
-    <div class="course-detail">
-      🏛️ Ashmolean Museum 阿什莫林博物馆（世界最古老公共博物馆）<br>
-      📚 Bodleian Library 博德利图书馆（哈利波特取景地）<br>
-      🏰 Christ Church 基督堂学院（爱丽丝梦游仙境诞生地）
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">1场</span></div>
+    <div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
     </div>
   </div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Evening Talk</div></div>
-  
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">15场</span></div>
+    <div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£25.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£46.9</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+</div>
+<div class="day-card" id="day-01-23">
+  <div class="day-header">
+    <div><span class="date">01月23日</span><span class="weekday">六</span></div>
+    <span class="badge">全天课程</span>
+  </div>
+  <div class="section">
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">15场</span></div>
+    <div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£25.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">4:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£43</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">2:00</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£46.9</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">1:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">15场</span></div>
+    <div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£25.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£43</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£46.9</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+</div>
+<div class="day-card" id="day-01-24">
+  <div class="day-header">
+    <div><span class="date">01月24日</span><span class="weekday">日</span></div>
+    <span class="badge">全天课程</span>
+  </div>
   <div class="section">
     <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">6场</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
+    <div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
   </div>
-  
   <div class="section">
     <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">2场</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
+    <div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
   </div>
 </div>
-
-<!-- 1月25日 周一 -->
-<div class="day-card">
+<div class="day-card" id="day-01-25">
   <div class="day-header">
-    <div><span class="date">1月25日</span><span class="weekday">周一</span></div>
+    <div><span class="date">01月25日</span><span class="weekday">一</span></div>
     <span class="badge">全天课程</span>
   </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course I Lecture III</div></div>
-  <div class="course-row"><div class="course-title">🏰 14:00–17:00 Tour of Oxford Castle</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Evening Talk</div></div>
-  
   <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">无 (周一无下午场)</span></div>
-    <div class="empty-msg">周一伦敦西区无下午场排期</div>
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">0场</span></div>
+    <div class="empty-msg">无下午场</div>
   </div>
-  
   <div class="section">
     <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">8场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£20.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£81.05</span><span class="event-type type-musical">音乐剧</span></div>
+    <div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£20.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£81.05</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
   </div>
 </div>
-
-<!-- 1月26日 周二 -->
-<div class="day-card">
+<div class="day-card" id="day-01-26">
   <div class="day-header">
-    <div><span class="date">1月26日</span><span class="weekday">周二 · Course I 考核</span></div>
+    <div><span class="date">01月26日</span><span class="weekday">二</span></div>
     <span class="badge">全天课程</span>
   </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course I Lecture IV & Assessment</div></div>
-  <div class="course-row"><div class="course-title">🌿 14:00–17:00 Nature walk to Port Meadow</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Evening Talk</div></div>
-  
   <div class="section">
     <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">1场</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
+    <div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
   </div>
-  
   <div class="section">
     <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">15场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£20.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£81.05</span><span class="event-type type-musical">音乐剧</span></div>
+    <div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£20.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£81.05</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
   </div>
 </div>
 
-<!-- 1月27日 剑桥日 -->
-<div class="day-card">
+<div class="day-card" id="day-01-27">
   <div class="day-header">
-    <div><span class="date">1月27日</span><span class="weekday">周三</span></div>
-    <span class="badge excursion">⚠️ 剑桥日</span>
+    <div><span class="date">01月27日</span><span class="weekday">三</span></div>
+    <span class="badge excursion">特殊</span>
   </div>
-  <div class="course-row"><div class="course-title">🍽️ 07:30–10:00 Breakfast</div></div>
-  <div class="cambridge-note">
-    <div class="title">🚌 全天剑桥 Excursion (08:15发车)</div>
-    <div>Coach departs 8:15 · City Tour with College, Fitzwilliam Museum and More</div>
-    <div style="margin-top:8px;color:#9b2c2c;"><strong>无法看戏</strong> — 当天伦敦西区排期已满，但无法参加</div>
-  </div>
-  <div class="course-row"><div class="course-title">🍽️ 晚间 Dinner & Evening Talk</div></div>
+  <div class="course-row"><div class="course-title">⚠️ 课程安排：全天剑桥 excursion</div></div>
 </div>
-
-<!-- 1月28日 周四 -->
-<div class="day-card">
+<div class="day-card" id="day-01-28">
   <div class="day-header">
-    <div><span class="date">1月28日</span><span class="weekday">周四 · Course II 开始</span></div>
+    <div><span class="date">01月28日</span><span class="weekday">四</span></div>
     <span class="badge">全天课程</span>
   </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course II Lecture I</div></div>
-  <div class="course-row"><div class="course-title">🏛️ 14:00–17:00 Natural History Museum, Pitt Rivers Museum</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Evening Talk</div></div>
-  
-  <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">7场 (15:00左右)</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£20.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">16:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">16场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£20.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£23</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£81.05</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-</div>
-
-<!-- 1月29日 周五 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">1月29日</span><span class="weekday">周五</span></div>
-    <span class="badge">全天课程</span>
-  </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course II Lecture II</div></div>
-  <div class="course-row"><div class="course-title">🚢 14:00–17:00 River cruise · 牛津河游船</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Evening Talk</div></div>
-  
-  <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">1场</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">16场</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£40.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£100.56</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-</div>
-
-<!-- 1月30日 周六 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">1月30日</span><span class="weekday">周六</span></div>
-    <span class="badge">全天课程</span>
-  </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course II Lecture III</div></div>
-  <div class="course-row"><div class="course-title">🏛️ 14:00–17:00 Ashmolean Museum & Towers</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner (TBC)</div></div>
-  <div class="course-row"><div class="course-title">🍸 晚间 Worcester Bar Night</div></div>
-  
-  <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">16场</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£35.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">16:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£38</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£40.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">13:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">14:00</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£85.93</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">16场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£35.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£38</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£40.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£48</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£85.93</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-</div>
-
-<!-- 1月31日 周日 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">1月31日</span><span class="weekday">周日 · 休息日</span></div>
-    <span class="badge">周日休息</span>
-  </div>
-  <div class="course-row"><div class="course-title">🍽️ 07:30–10:30 Breakfast (延至10:30)</div></div>
-  <div class="course-row"><div class="course-title">🏛️ 14:00–17:00 Visit to other Colleges</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 晚间 Dinner & Evening Talk</div></div>
-  
   <div class="section">
     <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">7场</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
+    <div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£20.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">4:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
   </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">2场</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-</div>
-
-<!-- 2月1日 周一 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">2月1日</span><span class="weekday">周一</span></div>
-    <span class="badge">全天课程</span>
-  </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course II Lecture IV</div></div>
-  <div class="course-row"><div class="course-title">🧳 14:00–17:00 Packing and preparation</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Bodleian / Evening Talk</div></div>
-  
-  <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">无 (周一无下午场)</span></div>
-    <div class="empty-msg">周一伦敦西区无下午场排期</div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">8场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£30.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£37.15</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-  </div>
-</div>
-
-<!-- 2月2日 周二 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">2月2日</span><span class="weekday">周二 · Course II 考核</span></div>
-    <span class="badge">结课前日</span>
-  </div>
-  <div class="course-row"><div class="course-title">📚 09:00–12:15 Course II Assessment</div></div>
-  <div class="course-row"><div class="course-title">🍽️ 19:00 Dinner & Bodleian / Evening Talk</div></div>
-  
-  <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">1场</span></div>
-    <div class="event-row"><span class="event-time">15:00</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">15场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£20.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£37.15</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-  </div>
-</div>
-
-<!-- 2月3日 周三 结课日 -->
-<div class="day-card">
-  <div class="day-header">
-    <div><span class="date">2月3日</span><span class="weekday">周三 · 结课日</span></div>
-    <span class="badge lastday">🎓 最后一天</span>
-  </div>
-  <div class="course-row"><div class="course-title">🍽️ 07:30–10:00 Breakfast</div></div>
-  <div class="course-row" style="background:#fffaf0;">
-    <div class="course-title">🎓 09:00–10:00 Final Class & Check Out</div>
-    <div class="course-detail">10:00前退房 · Certificate Ceremony at 17:00（可能前一天或当天傍晚）</div>
-  </div>
-  
-  <div class="section">
-    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">7场 (14:00–16:00)</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:00</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£37.15</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">14:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">13:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
-  </div>
-  
   <div class="section">
     <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">16场</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Mamma Mia!</span><span class="event-venue">Novello Theatre</span><span class="event-price">£20.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Oliver!</span><span class="event-venue">Gielgud Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Book of Mormon</span><span class="event-venue">Prince Of Wales Theatre</span><span class="event-price">£23</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Moulin Rouge!</span><span class="event-venue">Piccadilly Theatre</span><span class="event-price">£27.39</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Hadestown</span><span class="event-venue">Lyric Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Devil Wears Prada</span><span class="event-venue">Dominion Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Play That Goes Wrong</span><span class="event-venue">Duchess Theatre</span><span class="event-price">£28</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Wicked</span><span class="event-venue">Apollo Victoria Theatre</span><span class="event-price">£28</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Matilda</span><span class="event-venue">Cambridge Theatre</span><span class="event-price">£32.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Mousetrap</span><span class="event-venue">St Martins Theatre</span><span class="event-price">£33</span><span class="event-type type-play">话剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Cabaret</span><span class="event-venue">Playhouse Theatre</span><span class="event-price">£37.15</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">20:00</span><span class="event-name">Six</span><span class="event-venue">Vaudeville Theatre</span><span class="event-price">£37.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">The Lion King</span><span class="event-venue">Lyceum Theatre</span><span class="event-price">£38</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Hamilton</span><span class="event-venue">Victoria Palace Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:30</span><span class="event-name">Les Misérables</span><span class="event-venue">Sondheim Theatre</span><span class="event-price">£45.5</span><span class="event-type type-musical">音乐剧</span></div>
-    <div class="event-row"><span class="event-time">19:00</span><span class="event-name">Harry Potter and the Cursed Child</span><span class="event-venue">Palace Theatre</span><span class="event-price">£56</span><span class="event-type type-play">话剧</span></div>
+    <div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£20.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£81.05</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
   </div>
 </div>
+<div class="day-card" id="day-01-29">
+  <div class="day-header">
+    <div><span class="date">01月29日</span><span class="weekday">五</span></div>
+    <span class="badge">全天课程</span>
+  </div>
+  <div class="section">
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">1场</span></div>
+    <div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">16场</span></div>
+    <div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£40.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£100.56</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+  </div>
+</div>
+<div class="day-card" id="day-01-30">
+  <div class="day-header">
+    <div><span class="date">01月30日</span><span class="weekday">六</span></div>
+    <span class="badge">全天课程</span>
+  </div>
+  <div class="section">
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">16场</span></div>
+    <div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">2:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£35.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">4:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£40.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">1:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">2:00</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£85.93</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">16场</span></div>
+    <div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£35.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£40.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£48</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£85.93</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+  </div>
+</div>
+<div class="day-card" id="day-01-31">
+  <div class="day-header">
+    <div><span class="date">01月31日</span><span class="weekday">日</span></div>
+    <span class="badge">全天课程</span>
+  </div>
+  <div class="section">
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">7场</span></div>
+    <div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">2:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">2场</span></div>
+    <div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+  </div>
+</div>
+<div class="day-card" id="day-02-01">
+  <div class="day-header">
+    <div><span class="date">02月01日</span><span class="weekday">一</span></div>
+    <span class="badge">全天课程</span>
+  </div>
+  <div class="section">
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">0场</span></div>
+    <div class="empty-msg">无下午场</div>
+  </div>
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">8场</span></div>
+    <div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£30.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£37.15</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+  </div>
+</div>
+<div class="day-card" id="day-02-02">
+  <div class="day-header">
+    <div><span class="date">02月02日</span><span class="weekday">二</span></div>
+    <span class="badge">全天课程</span>
+  </div>
+  <div class="section">
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">1场</span></div>
+    <div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">3:00</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">15场</span></div>
+    <div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£20.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£37.15</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+</div>
+<div class="day-card" id="day-02-03">
+  <div class="day-header">
+    <div><span class="date">02月03日</span><span class="weekday">三</span></div>
+    <span class="badge">全天课程</span>
+  </div>
+  <div class="section">
+    <div class="section-title">下午场 <span style="font-weight:normal;color:#718096;">7场</span></div>
+    <div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">2:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">2:00</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£37.15</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">2:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">1:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">晚场 <span style="font-weight:normal;color:#718096;">16场</span></div>
+    <div class="event-row" onclick="showShow('mamma-mia')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Mamma Mia <span class="zh">妈妈咪呀</span></span>
+      <span class="event-venue">Novello Theatre</span>
+      <span class="event-price">£20.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('oliver')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Oliver <span class="zh">奥利弗</span></span>
+      <span class="event-venue">Gielgud Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('book-mormon')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Book of Mormon <span class="zh">摩门经</span></span>
+      <span class="event-venue">Prince Of Wales Theatre</span>
+      <span class="event-price">£23</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('moulin-rouge')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Moulin Rouge <span class="zh">红磨坊</span></span>
+      <span class="event-venue">Piccadilly Theatre</span>
+      <span class="event-price">£27.39</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hadestown')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Hadestown <span class="zh">冥界</span></span>
+      <span class="event-venue">Lyric Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-devil-wears-prad')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Devil Wears Prada <span class="zh"></span></span>
+      <span class="event-venue">Dominion Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('the-play-that-goes-w')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Play That Goes Wrong <span class="zh"></span></span>
+      <span class="event-venue">Duchess Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('wicked')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Wicked <span class="zh">魔法坏女巫</span></span>
+      <span class="event-venue">Apollo Victoria Theatre</span>
+      <span class="event-price">£28</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('matilda')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Matilda <span class="zh">玛蒂尔达</span></span>
+      <span class="event-venue">Cambridge Theatre</span>
+      <span class="event-price">£32.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('mousetrap')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Mousetrap <span class="zh">捕鼠器</span></span>
+      <span class="event-venue">St Martins Theatre</span>
+      <span class="event-price">£33</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+<div class="event-row" onclick="showShow('cabaret')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Cabaret <span class="zh">卡巴莱</span></span>
+      <span class="event-venue">Playhouse Theatre</span>
+      <span class="event-price">£37.15</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('six')">
+      <span class="event-time">8:00</span>
+      <span class="event-name">Six <span class="zh">六位皇后</span></span>
+      <span class="event-venue">Vaudeville Theatre</span>
+      <span class="event-price">£37.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('lion-king')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">The Lion King <span class="zh">狮子王</span></span>
+      <span class="event-venue">Lyceum Theatre</span>
+      <span class="event-price">£38</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('hamilton')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Hamilton <span class="zh">汉密尔顿</span></span>
+      <span class="event-venue">Victoria Palace Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('les-mis')">
+      <span class="event-time">7:30</span>
+      <span class="event-name">Les Miserables <span class="zh">悲惨世界</span></span>
+      <span class="event-venue">Sondheim Theatre</span>
+      <span class="event-price">£45.5</span>
+      <span class="event-type type-musical">音乐剧</span>
+    </div>
+<div class="event-row" onclick="showShow('harry-potter')">
+      <span class="event-time">7:00</span>
+      <span class="event-name">Harry Potter <span class="zh">哈利波特</span></span>
+      <span class="event-venue">Palace Theatre</span>
+      <span class="event-price">£56</span>
+      <span class="event-type type-play">话剧</span>
+    </div>
+  </div>
+</div>
+</div><!-- .main-content -->
 
-<div style="background:#edf2f7; padding:20px; border-radius:8px; margin-top:30px; font-size:13px; color:#4a5568;">
-  <strong>说明：</strong><br>
-  • 课程安排来源：伍斯特学院官方课程表<br>
-  • 伦敦看戏数据：officiallondontheatre.com (2026年12月抓取)<br>
-  • 价格为官网当日最低价，实际票价因座位而异<br>
-  • 标 ■ 蓝色为音乐剧，标 ■ 红色为话剧<br>
-  • 剧院地址可在伦敦地图页面查看
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-placeholder">
+    👆 点击左侧任意剧目<br>查看详细信息
+  </div>
 </div>
 
 </div><!-- .container -->
+
+<script>
+const SHOW_DATA = {"oliver": {"title": "Oliver! 奥利弗", "type": "musical", "typeName": "音乐剧", "venue": "Gielgud Theatre", "duration": "约2小时45分钟", "story": "根据狄更斯《雾都孤儿》改编，孤儿奥利弗在伦敦的冒险经历。", "features": "经典百老汇 · 适合全家 · 托尼奖获奖作品", "age": "6岁以上"}, "mamma-mia": {"title": "Mamma Mia! 妈妈咪呀", "type": "musical", "typeName": "音乐剧", "venue": "Novello Theatre", "duration": "约2小时35分钟", "story": "希腊小岛上的浪漫喜剧，新娘寻找亲生父亲的温馨故事。", "features": "ABBA金曲 · 轻松欢快 · 性价比最高", "age": "6岁以上"}, "lion-king": {"title": "The Lion King 狮子王", "type": "musical", "typeName": "音乐剧", "venue": "Lyceum Theatre", "duration": "约2小时30分钟", "story": "迪士尼经典，小狮子辛巴夺回王位的非洲草原史诗。", "features": "震撼视觉效果 · 精美动物造型 · 西区最卖座", "age": "6岁以上"}, "wicked": {"title": "Wicked 魔法坏女巫", "type": "musical", "typeName": "音乐剧", "venue": "Apollo Victoria Theatre", "duration": "约2小时45分钟", "story": "《绿野仙踪》前传，西方坏女巫艾法巴的成长故事。", "features": "震撼舞美 · 深刻主题 · 西区演出时间最长之一", "age": "7岁以上"}, "hamilton": {"title": "Hamilton 汉密尔顿", "type": "musical", "typeName": "音乐剧", "venue": "Victoria Palace Theatre", "duration": "约2小时50分钟", "story": "美国开国元勋亚历山大·汉密尔顿的生平史诗。", "features": "嘻哈风格 · 历史题材 · 一票难求", "age": "10岁以上"}, "les-mis": {"title": "Les Misérables 悲惨世界", "type": "musical", "typeName": "音乐剧", "venue": "Sondheim Theatre", "duration": "约2小时50分钟", "story": "雨果经典，冉阿让的救赎之路，法国大革命背景。", "features": "宏大叙事 · 动人金曲 · 经典名著改编", "age": "8岁以上"}, "six": {"title": "Six 六位皇后", "type": "musical", "typeName": "音乐剧", "venue": "Vaudeville Theatre", "duration": "约80分钟", "story": "亨利八世的六位妻子以演唱会形式讲述自己的故事。", "features": "现代流行风 · 女性视角 · 近年爆款", "age": "10岁以上"}, "book-mormon": {"title": "The Book of Mormon 摩门经", "type": "musical", "typeName": "音乐剧", "venue": "Prince Of Wales Theatre", "duration": "约2小时30分钟", "story": "摩门教传教士在乌干达的荒诞传教经历。", "features": "黑色幽默 · 《南方公园》作者创作 · 成人向", "age": "16岁以上"}, "mousetrap": {"title": "The Mousetrap 捕鼠器", "type": "play", "typeName": "话剧", "venue": "St Martins Theatre", "duration": "约2小时20分钟", "story": "阿加莎·克里斯蒂经典悬疑剧，蒙克斯威尔庄园谋杀案。", "features": "悬疑推理 · 70年不间断演出 · 推理迷必看", "age": "10岁以上"}, "play-goes-wrong": {"title": "The Play That Goes Wrong 演砸了", "type": "play", "typeName": "话剧", "venue": "Duchess Theatre", "duration": "约2小时20分钟", "story": "业余剧团排演谋杀剧，但一切都出了差错...", "features": "英式喜剧 · 闹剧风格 · 笑到肚子疼", "age": "8岁以上"}, "hadestown": {"title": "Hadestown 冥界", "type": "musical", "typeName": "音乐剧", "venue": "Lyric Theatre", "duration": "约2小时30分钟", "story": "希腊神话俄耳甫斯的现代演绎，民谣爵士风格。", "features": "民谣爵士 · 托尼奖最佳音乐剧 · 氛围感强", "age": "10岁以上"}, "cabaret": {"title": "Cabaret 卡巴莱", "type": "musical", "typeName": "音乐剧", "venue": "Playhouse Theatre", "duration": "约2小时45分钟", "story": "1930年代柏林歌舞表演背后，纳粹崛起的阴影。", "features": "成人题材 · 历史背景 · 沉浸式舞台", "age": "16岁以上"}, "moulin-rouge": {"title": "Moulin Rouge! 红磨坊", "type": "musical", "typeName": "音乐剧", "venue": "Piccadilly Theatre", "duration": "约2小时45分钟", "story": "1899年巴黎，诗人与舞女的爱情悲剧。", "features": "视觉效果华丽 · 流行金曲串烧 · 电影改编", "age": "12岁以上"}, "devil-prada": {"title": "The Devil Wears Prada 穿普拉达的女王", "type": "musical", "typeName": "音乐剧", "venue": "Dominion Theatre", "duration": "约2小时30分钟", "story": "时尚杂志新人的职场成长故事。", "features": "时尚题材 · 电影改编 · 2024年新剧", "age": "12岁以上"}, "harry-potter": {"title": "Harry Potter 哈利波特", "type": "play", "typeName": "话剧", "venue": "Palace Theatre", "duration": "约3小时30分钟", "story": "哈利波特系列续篇，父子关系与魔法冒险。", "features": "魔法特效惊艳 · 亲子主题 · 哈迷必看", "age": "10岁以上"}, "matilda": {"title": "Matilda 玛蒂尔达", "type": "musical", "typeName": "音乐剧", "venue": "Cambridge Theatre", "duration": "约2小时35分钟", "story": "天才小女孩用智慧和魔法对抗不公。", "features": "儿童题材 · 罗尔德·达尔 · 正能量", "age": "6岁以上"}};
+
+function showShow(showId) {
+  const data = SHOW_DATA[showId];
+  if (!data) {
+    document.getElementById('sidebar').innerHTML = '<div class="sidebar-placeholder">暂无详细信息</div>';
+    return;
+  }
+  
+  const html = `
+    <div class="sidebar-title">${data.title}</div>
+    <span class="sidebar-type ${data.type === 'musical' ? 'type-musical' : 'type-play'}">${data.typeName}</span>
+    <div class="sidebar-price">£${data.price}</div>
+    
+    <div class="sidebar-section">
+      <h4>📍 剧院</h4>
+      <p>${data.venue}</p>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>⏱️ 时长</h4>
+      <p>${data.duration}</p>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>🎭 剧情</h4>
+      <p>${data.story}</p>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>✨ 特色</h4>
+      <p>${data.features}</p>
+    </div>
+    
+    <div class="sidebar-section">
+      <h4>👶 适合年龄</h4>
+      <p>${data.age}</p>
+    </div>
+    
+    <div class="sidebar-note">
+      💡 点击日历中其他剧目切换详情
+    </div>
+  `;
+  
+  document.getElementById('sidebar').innerHTML = html;
+}
+</script>
 
 </body>
 </html>
